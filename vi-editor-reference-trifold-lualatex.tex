@@ -1,0 +1,408 @@
+\documentclass[9pt]{article}
+\usepackage[landscape,letterpaper,margin=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgtermes}
+\usepackage{tgheros}
+\usepackage{courier}
+\usepackage{tabularx}
+\usepackage{array}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.93}
+\newcommand{\argp}[1]{{\mdseries\itshape #1}}
+\newcommand{\cmd}[1]{{\ttfamily\bfseries #1}}
+
+\newcommand{\ctl}[1]{\cmd{\textasciicircum#1}}
+\newcommand{\ptitle}[1]{\begin{center}{\sffamily\bfseries\large #1}\end{center}\vspace{-2pt}}
+\newcommand{\vsec}[1]{\par\vspace{4pt}{\sffamily\bfseries\normalsize #1}\par\vspace{1pt}}
+\newcommand{\panel}[1]{\begin{minipage}[t]{0.315\textwidth}\fontsize{6.9}{8.1}\selectfont\raggedright #1\end{minipage}}
+
+\newcommand{\cmdcol}{>{\ttfamily\raggedright\arraybackslash}l}
+\newcommand{\descol}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  PAGE 1 (outside of trifold)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent
+\panel{%
+\ptitle{Ex Quick Reference}
+
+\vsec{Entering/leaving ex}
+\begin{tabularx}{\linewidth}{>{\ttfamily\bfseries\raggedright\arraybackslash}l >{\raggedright\arraybackslash}X}
+\% ex \argp{name} & edit \argp{name}, start at end \\
+\% ex +\argp{n} \argp{name} & \ldots{} at line $n$ \\
+\% ex -t \argp{tag} & start at \argp{tag} \\
+\% ex -r & list saved files \\
+\% ex -r \argp{name} & recover file \argp{name} \\
+\% ex \argp{name} \ldots{} & edit first; rest via \cmd{:n} \\
+\% ex -R \argp{name} & read only mode \\
+:x & exit, saving changes \\
+:q! & exit, discarding changes \\
+\end{tabularx}
+
+\vsec{Ex states}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\raggedright\arraybackslash}p{0.22\linewidth}X@{}}
+Command & Normal and initial state. Input prompted for by \cmd{:}. Your kill character cancels partial command. \\[2pt]
+Insert & Entered by \cmd{a} \cmd{i} and \cmd{c}. Arbitrary text then terminates with line having only \cmd{.} character on it or abnormally with interrupt. \\[2pt]
+Open/visual & Entered by \cmd{open} or \cmd{vi}, terminates with \cmd{Q} or \ctl{\textbackslash}. \\
+\end{tabularx}
+
+\vsec{Ex commands}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\mdseries}l >{\ttfamily\bfseries}l @{\hspace{4pt}} >{\ttfamily\mdseries}l >{\ttfamily\bfseries}l @{\hspace{4pt}} >{\ttfamily\mdseries}l >{\ttfamily\bfseries}l@{}}
+abbrev & ab & next & n & unabbrev & una \\
+append & a & number & nu & undo & u \\
+args & ar & open & o & unmap & unm \\
+change & c & preserve & pre & version & ve \\
+copy & co & print & p & visual & vi \\
+delete & d & put & pu & write & w \\
+edit & e & quit & q & xit & x \\
+file & f & read & r & yank & ya \\
+global & g & recover & rec & window & z \\
+insert & i & rewind & rew & escape & ! \\
+join & j & set & se & lshift & \textless{} \\
+list & l & shell & sh & print next & CR \\
+map & & source & so & resubst & \& \\
+mark & ma & stop & st & rshift & \textgreater{} \\
+move & m & substitute & s & scroll & \ctl{D} \\
+\end{tabularx}
+
+\vsec{Ex command addresses}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries}l >{\raggedright\arraybackslash}p{0.2\linewidth} >{\ttfamily\bfseries}l >{\raggedright\arraybackslash}X@{}}
+$n$ & line $n$ & /\argp{pat} & next with \argp{pat} \\
+. & current & ?\argp{pat} & previous with \argp{pat} \\
+\$ & last & \argp{x}-\argp{n} & $n$ before $x$ \\
++ & next & \argp{x},\argp{y} & $x$ through $y$ \\
+- & previous & '\argp{x} & marked with $x$ \\
++\argp{n} & $n$ forward & '' & previous context \\
+\% & 1,\$ & & \\
+\end{tabularx}
+}%
+\hfill
+\panel{%
+\vsec{Specifying terminal type}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.5\linewidth}X@{}}
+\% setenv TERM \argp{type} & \argp{csh} and all version 6 \\
+\$ TERM=\argp{type}; export TERM & \argp{sh} in Version 7 \\
+\multicolumn{2}{@{}l@{}}{\textbf{See also} \argp{tset}(1)} \\
+\end{tabularx}
+
+\vsec{Some terminal types}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\ttfamily\raggedright\arraybackslash}X}@{}}
+2621 & 43 & adm31 & dw1 & h19 \\
+2645 & 733 & adm3a & dw2 & i100 \\
+300s & 745 & c100 & gt40 & mime \\
+33 & act4 & dm1520 & gt42 & owl \\
+37 & act5 & dm2500 & h1500 & t1061 \\
+4014 & adm3 & dm3025 & h1510 & vt52 \\
+\end{tabularx}
+
+\vsec{Initializing options}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.3\linewidth}X@{}}
+EXINIT & place \cmd{set}'s here in environment var. \\
+set \argp{x} & enable option \\
+set no\argp{x} & disable option \\
+set \argp{x}=\argp{val} & give value \argp{val} \\
+set & show changed options \\
+set all & show all options \\
+set \argp{x}? & show value of option \argp{x} \\
+\end{tabularx}
+
+\vsec{Useful options}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.27\linewidth}>{\ttfamily\mdseries\raggedright\arraybackslash}p{0.12\linewidth}X@{}}
+autoindent & ai & supply indent \\
+autowrite & aw & write before changing files \\
+ignorecase & ic & in scanning \\
+lisp & & \cmd{()\{\}} are s-exp's \\
+list & & print \ctl{I} for tab, \cmd{\$} at end \\
+magic & & \cmd{.[*} special in patterns \\
+number & nu & number lines \\
+paragraphs & para & macro names which start \ldots{} \\
+redraw & & simulate smart terminal \\
+scroll & & command mode lines \\
+sections & sect & macro names \ldots{} \\
+shiftwidth & sw & for \textless\textgreater, and input \ctl{D} \\
+showmatch & sm & to ) and ] as typed \\
+slowopen & slow & choke updates during insert \\
+window & & visual mode lines \\
+wrapscan & ws & around end of buffer? \\
+wrapmargin & wm & automatic line splitting \\
+\end{tabularx}
+
+\vsec{Scanning pattern formation}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+$\uparrow$ & beginning of line \\
+\$ & end of line \\
+. & any character \\
+\textbackslash< & beginning of word \\
+\textbackslash> & end of word \\
+{[}\argp{str}] & any char in \argp{str} \\
+{[}\textasciicircum\argp{str}] & \ldots{} not in \argp{str} \\
+{[}\argp{x}-\argp{y}] & \ldots{} between \argp{x} and \argp{y} \\
+\ast & any number of preceding \\
+\end{tabularx}
+}%
+\hfill
+\panel{%
+\ptitle{Vi Quick Reference}
+
+\vsec{Entering/leaving vi}
+\begin{tabularx}{\linewidth}{>{\ttfamily\bfseries\raggedright\arraybackslash}l >{\raggedright\arraybackslash}X}
+\% vi \argp{name} & edit \argp{name} at top \\
+\% vi +\argp{n} \argp{name} & \ldots{} at line $n$ \\
+\% vi +\argp{name} & \ldots{} at end \\
+\% vi -r & list saved files \\
+\% vi -r \argp{name} & recover file \argp{name} \\
+\% vi \argp{name} \ldots{} & edit first; rest via \cmd{:n} \\
+\% vi -t \argp{tag} & start at \argp{tag} \\
+\% vi +\argp{/pat name} & search for \argp{pat} \\
+\% view \argp{name} & read only mode \\
+ZZ & exit from vi, saving changes \\
+\ctl{Z} & stop vi for later resumption \\
+\end{tabularx}
+
+\vsec{The display}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+Last line & Error messages, echoing input to \cmd{:} \cmd{/} \cmd{?} and \cmd{!}, feedback about i/o and large changes. \\[2pt]
+@ lines & On screen only, not in file. \\[2pt]
+\textasciitilde{} lines & Lines past end of file. \\[2pt]
+\cmd{\textasciicircum}\argp{x} & Control characters, \ctl{?} is delete. \\[2pt]
+tabs & Expand to spaces, cursor at last. \\
+\end{tabularx}
+
+\vsec{Vi states}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+Command & Normal and initial state. Others return here. ESC (escape) cancels partial command. \\[2pt]
+Insert & Entered by \cmd{a} \cmd{i} \cmd{A} \cmd{I} \cmd{o} \cmd{O} \cmd{c} \cmd{C} \cmd{s} \cmd{S} \cmd{R}. Arbitrary text then terminates with ESC character, or abnormally with interrupt. \\[2pt]
+Last line & Reading input for \cmd{:} \cmd{?} or \cmd{!}; terminate with ESC or CR to execute, interrupt to cancel. \\
+\end{tabularx}
+
+\vsec{Counts before vi commands}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}X@{}}
+line/column number & \cmd{z G |} \\
+scroll amount & \cmd{\ctl{D} \ctl{U}} \\
+replicate insert & \cmd{a i A I} \\
+repeat effect & most rest \\
+\end{tabularx}
+
+\vsec{Simple commands}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+dw & delete a word \\
+de & \ldots{} leaving punctuation \\
+dd & delete a line \\
+3dd & \ldots{} 3 lines \\
+i\,\argp{text}\,ESC & insert text \argp{abc} \\
+cw\,\argp{new}\,ESC & change word to \argp{new} \\
+ea\,\argp{s}\,ESC & pluralize word \\
+xp & transpose characters \\
+\end{tabularx}
+}%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  PAGE 2 (inside of trifold)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\noindent
+\panel{%
+\vsec{Interrupting, cancelling}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+ESC & end insert or incomplete cmd \\
+\ctl{?} & (delete or rubout) interrupts \\
+\ctl{L} & reprint screen if \ctl{?} scrambles it \\
+\end{tabularx}
+
+\vsec{File manipulation}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+:w & write back changes \\
+:wq & write and quit \\
+:q & quit \\
+:q! & quit, discard changes \\
+:e \argp{name} & edit file \argp{name} \\
+:e! & reedit, discard changes \\
+:e + \argp{name} & edit, starting at end  \\
+:e +\argp{n}  & edit, starting at line \argp{n} \\
+:e \# & edit alternate file \\
+\ctl{$\uparrow$} & synonym for \cmd{:e \#} \\
+:w \argp{name} & write file \argp{name} \\
+:w! \argp{name} & overwrite file \argp{name} \\
+:sh & run shell, then return \\
+:!\argp{cmd} & run \argp{cmd}, then return \\
+:n & edit next in arglist \\
+:n \argp{args} & specify new arglist \\
+\ctl{G} & show current file and line \\
+:f & synonym for \ctl{G} \\
+:ta \argp{tag} & to tag file entry \argp{tag} \\
+\ctl{]} & \cmd{:ta}, following word is tag \\
+\end{tabularx}
+
+\vsec{Positioning within file}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+\ctl{F} & forward screenfull \\
+\ctl{B} & backward screenfull \\
+\ctl{D} & scroll down half screen \\
+\ctl{U} & scroll up half screen \\
+G & goto line (end default) \\
+/\argp{pat} & next line matching \argp{pat} \\
+?\argp{pat} & prev line matching \argp{pat} \\
+n & repeat last / or ? \\
+N & reverse last / or ? \\
+/\argp{pat}/+\argp{n} & \argp{n}'th line after \argp{pat} \\
+?\argp{pat}?-\argp{n} & \argp{n}'th line before \argp{pat} \\
+]] & next section/function \\
+{[}[ & previous section/function \\
+\% & find matching ( ) [ ] \{ \} \\
+\end{tabularx}
+
+\vsec{Adjusting the screen}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+\ctl{L} & clear and redraw \\
+\ctl{R} & retype, eliminate @ lines \\
+zCR & redraw, current at window top \\
+z- & \ldots{} at bottom \\
+z. & \ldots{} at center \\
+/\argp{pat}/z- & \argp{pat} line at bottom \\
+z\argp{n}. & use $n$ line window \\
+\ctl{E} & scroll window down 1 line \\
+\ctl{Y} & scroll window up 1 line \\
+\end{tabularx}
+}%
+\hfill
+\panel{%
+\vsec{Marking and returning}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+\verb|``| & previous context \\
+\verb|''| & \ldots{} at first non-white in line \\
+m\argp{x} & mark position with letter $x$ \\
+`\argp{x} & to mark $x$ \\
+'\argp{x} & \ldots{} at first non-white in line \\
+\end{tabularx}
+
+\vsec{Line positioning}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+H & home window line \\
+L & last window line \\
+M & middle window line \\
++ & next line, at first non-white \\
+- & previous line, at first non-white \\
+CR & return, same as \cmd{+} \\
+$\downarrow$ or j & next line, same column \\
+$\uparrow$ or k & previous line, same column \\
+\end{tabularx}
+
+\vsec{Character positioning}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+$\uparrow$ & first non white \\
+0 & beginning of line \\
+\$ & end of line \\
+h or $\leftarrow$ & backwards \\
+l or $\rightarrow$ & forward \\
+\ctl{H} & same as $\leftarrow$ \\
+space & same as $\rightarrow$ \\
+f\argp{x} & find $x$ forward \\
+F\argp{x} & \cmd{f} backward \\
+t\argp{x} & upto $x$ forward \\
+T\argp{x} & back upto $x$ \\
+; & repeat last \cmd{f F t} or \cmd{T} \\
+, & inverse of \cmd{;} \\
+\textbar{} & to specified column \\
+\% & find matching ( ) or \{ \} \\
+\end{tabularx}
+
+\vsec{Words, sentences, paragraphs}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+w & word forward \\
+b & back word \\
+e & end of word \\
+) & to next sentence \\
+\} & to next paragraph \\
+( & back sentence \\
+\{ & back paragraph \\
+W & blank delimited word \\
+B & back \cmd{W} \\
+E & to end of \cmd{W} \\
+\end{tabularx}
+
+\vsec{Commands for LISP}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+) & Forward s-expression \\
+\} & \ldots{} but don't stop at atoms \\
+( & Back s-expression \\
+\{ & \ldots{} but don't stop at atoms \\
+\end{tabularx}
+}%
+\hfill
+\panel{%
+\vsec{Corrections during insert}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+\ctl{H} & erase last character \\
+\ctl{W} & erases last word \\
+erase & your erase, same as \ctl{H} \\
+kill & your kill, erase input this line \\
+\textbackslash & escapes \ctl{H}, your erase and kill \\
+ESC & ends insertion, back to command \\
+\ctl{?} & interrupt, terminates insert \\
+\ctl{D} & backtab over \argp{autoindent} \\
+$\uparrow$\ctl{D} & kill \argp{autoindent}, save for next \\
+0\ctl{D} & \ldots{} but in margin next also \\
+\ctl{V} & quote non-printing character \\
+\end{tabularx}
+
+\vsec{Insert and replace}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+a & append after cursor \\
+i & insert before \\
+A & append at end of line \\
+I & insert before first non-blank \\
+o & open line below \\
+O & open above \\
+r\argp{x} & replace single char with $x$ \\
+R & replace characters \\
+\end{tabularx}
+
+\vsec{Operators (double to affect lines)}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+d & delete \\
+c & change \\
+\textless{} & left shift \\
+\textgreater{} & right shift \\
+! & filter through command \\
+= & indent for LISP \\
+y & yank lines to buffer \\
+\end{tabularx}
+
+\vsec{Miscellaneous operations}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+C & change rest of line \\
+D & delete rest of line \\
+s & substitute chars \\
+S & substitute lines \\
+J & join lines \\
+x & delete characters \\
+X & \ldots{} before cursor \\
+Y & yank lines \\
+\end{tabularx}
+
+\vsec{Yank and put}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+p & put back lines \\
+P & put before \\
+"\argp{x}p & put back from buffer \argp{x} \\
+"\argp{x}y & yank to buffer \argp{x} \\
+"\argp{x}d & delete into buffer \argp{x} \\
+\end{tabularx}
+
+\vsec{Undo, redo, retrieve}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.2\linewidth}X@{}}
+u & undo last change \\
+U & restore current line \\
+. & repeat last change \\
+"\argp{d}p & retrieve \argp{d}'th last delete \\
+\end{tabularx}
+}
+
+\end{document}

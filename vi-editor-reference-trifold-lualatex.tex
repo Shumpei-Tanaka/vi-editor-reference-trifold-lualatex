@@ -11,13 +11,13 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{0.93}
+\renewcommand{\arraystretch}{1.25}
 \newcommand{\argp}[1]{{\mdseries\itshape #1}}
 \newcommand{\cmd}[1]{{\ttfamily\bfseries #1}}
 
 \newcommand{\ctl}[1]{\cmd{\textasciicircum#1}}
 \newcommand{\ptitle}[1]{\begin{center}{\sffamily\bfseries\large #1}\end{center}\vspace{-2pt}}
-\newcommand{\vsec}[1]{\par\vspace{4pt}{\sffamily\bfseries\normalsize #1}\par\vspace{1pt}}
+\newcommand{\vsec}[1]{\par\vspace{4pt}{\sffamily\bfseries\normalsize #1}\par\vspace{5pt}}
 \newcommand{\panel}[1]{\begin{minipage}[t]{0.315\textwidth}\fontsize{6.9}{8.1}\selectfont\raggedright #1\end{minipage}}
 
 \newcommand{\cmdcol}{>{\ttfamily\raggedright\arraybackslash}l}
@@ -33,7 +33,7 @@
 \ptitle{Ex Quick Reference}
 
 \vsec{Entering/leaving ex}
-\begin{tabularx}{\linewidth}{>{\ttfamily\bfseries\raggedright\arraybackslash}l >{\raggedright\arraybackslash}X}
+\begin{tabularx}{\linewidth}{@{\hspace{24pt}}>{\ttfamily\bfseries\raggedright\arraybackslash}l >{\raggedright\arraybackslash}X@{}}
 \% ex \argp{name} & edit \argp{name}, start at end \\
 \% ex +\argp{n} \argp{name} & \ldots{} at line $n$ \\
 \% ex -t \argp{tag} & start at \argp{tag} \\
@@ -85,10 +85,10 @@ $n$ & line $n$ & /\argp{pat} & next with \argp{pat} \\
 \hfill
 \panel{%
 \vsec{Specifying terminal type}
-\begin{tabularx}{\linewidth}{@{}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.5\linewidth}X@{}}
+\begin{tabularx}{\linewidth}{@{\hspace{12pt}}>{\ttfamily\bfseries\raggedright\arraybackslash}p{0.5\linewidth}X@{}}
 \% setenv TERM \argp{type} & \argp{csh} and all version 6 \\
 \$ TERM=\argp{type}; export TERM & \argp{sh} in Version 7 \\
-\multicolumn{2}{@{}l@{}}{\textbf{See also} \argp{tset}(1)} \\
+\multicolumn{2}{@{}l@{}}{\hspace{12pt}\textbf{See also} \argp{tset}(1)} \\
 \end{tabularx}
 
 \vsec{Some terminal types}
